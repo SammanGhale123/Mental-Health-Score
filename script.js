@@ -1,5 +1,5 @@
 // ---- Configuration ----
-const API_BASE = "http://127.0.0.1:2200"; // change to your deployed FastAPI URL
+const API_BASE = "https://mental-health-score-2r63.onrender.com"; // change to your deployed FastAPI URL
 const SCORE_MAX = 10;                     // assumed upper bound of your model's score (used only for the ring)
 
 const $ = (s) => document.querySelector(s);
