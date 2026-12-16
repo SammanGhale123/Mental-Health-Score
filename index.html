@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindScore AI – Mental Wellbeing Score Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#home" class="logo"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="url(#g)"/><path d="M7 15h4l2-5 3 9 2-4h3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g"><stop stop-color="#5B7CFA"/><stop offset="1" stop-color="#36B8A0"/></linearGradient></defs></svg>MindScore AI</a>
+  <button class="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#assessment">Assessment</a><a href="#how">How It Works</a><a href="#contact">Contact</a>
+    <a href="#assessment" class="btn small">Start Assessment</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>Understand Your Mental Wellbeing. Take the First Step.</h1>
+    <p>Answer a few questions about your daily habits and social media use. Our machine learning model estimates a wellbeing score to help you reflect on your routines.</p>
+    <div class="row"><a href="#assessment" class="btn">Start Assessment</a><a href="#about" class="btn ghost">Learn More</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 400 360" aria-hidden="true">
+    <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5B7CFA"/><stop offset="1" stop-color="#36B8A0"/></linearGradient></defs>
+    <circle cx="200" cy="180" r="150" fill="#EAE7FF"/><circle cx="200" cy="180" r="105" fill="none" stroke="url(#a)" stroke-width="14" stroke-dasharray="520 140" stroke-linecap="round"/>
+    <path d="M110 190h50l25-60 40 110 25-50h40" stroke="#172B4D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="330" cy="70" r="22" fill="#36B8A0" opacity=".85"/><circle cx="62" cy="290" r="16" fill="#5B7CFA" opacity=".8"/>
+  </svg>
+</section>
+
+<section id="about" class="sec">
+  <h2>About the project</h2>
+  <div class="grid3">
+    <article class="card"><h3>What it does</h3><p>Predicts a mental health score from sleep, activity, study, stress and social media habits.</p></article>
+    <article class="card"><h3>How ML is used</h3><p>A random forest regression model, trained on student survey data, learns patterns between habits and reported wellbeing.</p></article>
+    <article class="card"><h3>Its limits</h3><p>The score is a statistical estimate, not a diagnosis. It cannot see your full situation.</p></article>
+  </div>
+</section>
+
+<section id="how" class="sec alt">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <article class="card step"><span>1</span><h3>Complete the assessment</h3><p>Fill in 12 short questions about your habits.</p></article>
+    <article class="card step"><span>2</span><h3>AI analyzes your responses</h3><p>The model compares your answers with patterns it learned in training.</p></article>
+    <article class="card step"><span>3</span><h3>View your prediction results</h3><p>See your score and some general wellness ideas.</p></article>
+  </div>
+</section>
+
+<section id="assessment" class="sec">
+  <h2>Assessment</h2>
+  <div class="panel">
+    <div class="progress" aria-label="Form progress"><div id="bar"></div></div>
+    <p id="pct" class="muted">0 of 12 answered</p>
+    <form id="form" novalidate>
+      <div class="fields">
+        <label>Age<input type="number" name="age" min="10" max="60" step="1" required></label>
+        <label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option></select></label>
+        <label>Country<select name="country" required><option value="">Select</option><option>India</option><option>USA</option><option>Canada</option><option>Australia</option><option>UK</option><option>Germany</option><option>Mexico</option><option>Turkey</option><option>France</option><option>Other</option></select></label>
+        <label>Academic level<select name="academic_level" required><option value="">Select</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select></label>
+        <label>Most used platform<select name="most_used_platform" required><option value="">Select</option><option>Facebook</option><option>Instagram</option><option>KakaoTalk</option><option>LINE</option><option>LinkedIn</option><option>Snapchat</option><option>TikTok</option><option>Twitter</option><option>VKontakte</option><option>WeChat</option><option>WhatsApp</option><option>YouTube</option></select></label>
+        <label>Main purpose of use<select name="purpose_of_use" required><option value="">Select</option><option>Education</option><option>Entertainment</option><option>Networking</option><option>News</option></select></label>
+        <label>Daily social media use (hours)<input type="number" name="avg_daily_usage_hours" min="0" max="24" step="0.5" required></label>
+        <label>Phone unlocks per day<input type="number" name="daily_unlocks" min="0" step="1" required></label>
+        <label>Study hours per day<input type="number" name="study_hours" min="0" max="24" step="0.5" required></label>
+        <label>Physical activity (hours per day)<input type="number" name="physical_activity_hours" min="0" max="24" step="0.5" required></label>
+        <label>Sleep per night (hours)<input type="number" name="sleep_hours_per_night" min="0" max="24" step="0.5" required></label>
+        <fieldset><legend>Stress level</legend>
+          <div class="chips"><label><input type="radio" name="stress_level" value="Low" required><span>Low</span></label><label><input type="radio" name="stress_level" value="Medium"><span>Medium</span></label><label><input type="radio" name="stress_level" value="High"><span>High</span></label><label><input type="radio" name="stress_level" value="Very High"><span>Very High</span></label></div>
+        </fieldset>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <button class="btn" id="submit" type="submit"><span class="spin" hidden></span><b>Submit Assessment</b></button>
+    </form>
+  </div>
+</section>
+
+<section id="results" class="sec alt" hidden>
+  <h2>Your results</h2>
+  <div class="panel result">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle id="arc" cx="60" cy="60" r="52" class="arc"/></svg><div><strong id="score">–</strong><small id="outof"></small></div></div>
+    <div>
+      <h3>Predicted mental health score</h3>
+      <p id="explain"></p>
+      <h4>General wellness ideas</h4>
+      <ul id="tips"></ul>
+      <button class="btn ghost" id="retake">Retake Assessment</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div><strong>MindScore AI</strong><p>An educational tool that estimates a wellbeing score from daily habits.</p></div>
+  <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#assessment">Assessment</a><a href="#how">How It Works</a></div>
+  <p class="disc">This tool is intended for educational and mental health awareness purposes only. It does not provide a clinical diagnosis or replace professional medical advice. If you feel distressed, consider talking to a qualified mental health professional.</p>
+  <p class="muted">© 2026 MindScore AI</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
